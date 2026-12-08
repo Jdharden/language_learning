@@ -3,6 +3,14 @@
 A phone-friendly Mandarin conversation tutor powered by Google Gemini.
 Speak Chinese, get a reply at your HSK level, and see syllable-by-syllable tone feedback with a graph of your own pitch.
 
+## Tabs
+
+- **聊 Talk**: spoken role-play conversations at your HSK level, with tone feedback on everything you say
+- **练 Tones**: sentence tone drills, plus the syllables you most often get wrong
+- **语 Grammar**: lessons for HSK 1–9 with colour-coded sentence structure, common mistakes and quizzes; "Break down any sentence"; "Practise in conversation" sets the tutor's focus
+- **卡 Cards**: spaced-repetition flashcards (words from your conversations are added automatically), three review modes, and a mic to check your tones on each word
+- **设 Settings**: API key, voice, audio check, session memory
+
 ## Files
 
 | File | What it is |
@@ -32,6 +40,15 @@ Open it, go to **Settings**, paste your Gemini key from https://aistudio.google.
 ## Updating the app later
 
 Repo → click `index.html` → pencil icon (or **Add file → Upload files** and drop the new `index.html`) → **Commit changes**. The live link updates within a minute or two. On your phone, close and reopen the app to get the new version.
+
+## If audio isn't working
+
+Open **Settings → Audio check** in the app:
+- **Test mic**: records 3 seconds and plays it back. "Silence" means mic permission is blocked
+  (iPhone: Settings → Safari → Microphone → Allow; or Settings → Apps → Safari → Microphone).
+- **Test voice**: if you hear nothing and it says "Phone Chinese voice: none found", turn on
+  **Google Cloud voice**, or add a Mandarin voice (iPhone: Settings → Accessibility → Spoken Content → Voices → Chinese).
+- iPhone: make sure the silent switch / Action button isn't muting the phone.
 
 ## Privacy
 

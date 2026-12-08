@@ -83,10 +83,9 @@ canvas.pitch{width:100%;height:64px;display:block;margin-top:6px;border-radius:8
 .composer input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 14px;font-size:15px}
 .mic{width:64px;height:64px;border-radius:50%;border:none;background:var(--seal);color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 14px rgba(184,50,42,.3);position:relative}
 .mic svg{width:28px;height:28px}
-.mic.rec{background:var(--ink);animation:pulse 1.2s infinite}
+.mic.rec{background:var(--ink);box-shadow:0 0 0 calc(4px + var(--lvl,0)*22px) rgba(184,50,42,.28);transition:box-shadow .08s}
 .mic.busy{opacity:.55}
 .mic .tm{position:absolute;bottom:-17px;font-size:11px;color:var(--muted);font-weight:600}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(35,31,26,.35)}70%{box-shadow:0 0 0 14px rgba(35,31,26,0)}100%{box-shadow:0 0 0 0 rgba(35,31,26,0)}}
 .send{border:none;background:var(--card);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;flex-shrink:0;display:grid;place-items:center}
 nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:var(--safe-b)}
 nav button{flex:1;border:none;background:none;padding:8px 0 9px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -118,6 +117,55 @@ nav button.on{color:var(--seal);font-weight:700}
 #toast.on{opacity:1}
 .note{font-size:12.5px;color:var(--muted);line-height:1.45}
 a{color:var(--seal)}
+/* grammar: sentence structure */
+.seg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
+.sg{--c:#6b7a8a;display:flex;flex-direction:column;align-items:center;border-radius:10px;padding:5px 8px 4px;border:1.5px solid var(--c);background:var(--card);min-width:42px}
+.sg .t{font-family:var(--zh);font-size:20px;line-height:1.25}
+.sg .y{font-size:11.5px;font-weight:600}
+.sg .r{font-size:10.5px;font-weight:800;color:var(--c)}
+.sg .g{font-size:11px;color:var(--muted);max-width:96px;text-align:center;line-height:1.2}
+.r-S{--c:#2a62c9}.r-T{--c:#8a5cc2}.r-P{--c:#0f8a8a}.r-A{--c:#b06d00}.r-V{--c:#d1342b}.r-O{--c:#2f8a46}.r-C{--c:#c2417a}.r-K{--c:#231f1a}.r-M{--c:#8a8580}.r-X{--c:#6b7a8a}
+.formula{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}
+.fm{border-radius:8px;padding:6px 10px;font-weight:700;font-size:14px;color:#fff;background:var(--c,#6b7a8a);font-family:var(--zh),var(--ui)}
+.plus{color:var(--muted);font-weight:700}
+.rolekey{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin-top:8px}
+.rolekey span{color:var(--c);font-weight:700}
+.gl{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:none;padding:11px 2px;border-bottom:1px solid var(--line)}
+.gl:last-child{border-bottom:none}
+.gl .gk{font-size:17px;font-weight:600;flex-shrink:0;max-width:48%}
+.gl .gm{flex:1;color:var(--muted);font-size:14px}
+.ex,.mk,.qz{padding:10px 0;border-bottom:1px solid var(--line)}.ex:last-child,.mk:last-child,.qz:last-child{border-bottom:none}
+.mk .bad{color:var(--seal);text-decoration:line-through;font-size:17px}.mk .good{color:var(--ok);font-size:17px}
+.qq{font-size:15px;margin-bottom:8px}
+.ans{min-height:48px;border:1.5px dashed var(--line);border-radius:10px;padding:5px;display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.pool{display:flex;flex-wrap:wrap;gap:5px;min-height:10px}
+.tok{font-family:var(--zh);font-size:18px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 12px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-size:15px;font-family:var(--zh),var(--ui)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--seal);background:var(--seal-soft)}
+.qres{font-size:14px;margin-top:6px}.qres.ok{color:var(--ok)}.qres.no{color:var(--seal)}
+.inrow{display:flex;gap:8px}.inrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;font-size:16px}
+.focusbar{margin:0 14px 6px;padding:8px 10px;border-radius:10px;background:var(--seal-soft);font-size:13.5px;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.focusbar span{flex:1}
+/* flashcards */
+.fstats{display:flex;gap:8px;margin-bottom:10px}
+.fstats div{flex:1;text-align:center;background:var(--paper);border-radius:10px;padding:8px 4px}
+.fstats b{display:block;font-size:20px}.fstats small{color:var(--muted);font-size:12px}
+.seg3{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg3 button{flex:1;border:none;background:var(--card);padding:10px 4px;font-size:13px}
+.seg3 button.on{background:var(--ink);color:var(--paper);font-weight:700}
+.fc{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.fc .big{font-family:var(--zh);font-size:56px;line-height:1.2}
+.fc .mid{font-size:22px;font-weight:600}
+.fc .py{font-size:20px}
+.fc .tapme{color:var(--muted);font-size:13px;margin-top:10px}
+.fc .exs{font-family:var(--zh);font-size:16px;margin-top:8px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin-top:14px}
+.grades button{border-radius:12px;padding:10px 2px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.grades button small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.grades .g0{color:var(--seal)}.grades .g3{color:var(--ok)}
+.fc .mic{width:54px;height:54px}.fc .mic svg{width:24px;height:24px}
+.due{font-size:11.5px;color:var(--muted);white-space:nowrap}
 @media (min-width:700px){body{max-width:560px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 </style>
 </head>
@@ -134,6 +182,7 @@ a{color:var(--seal)}
   <!-- TALK -->
   <section class="view on" id="view-talk">
     <div class="chips" id="scenarios"></div>
+    <div id="focusBar"></div>
     <div id="chat"></div>
     <div class="composer">
       <input id="textIn" placeholder="Type in 中文, pinyin or English…" enterkeyhint="send" autocomplete="off">
@@ -163,27 +212,35 @@ a{color:var(--seal)}
       <div id="dResult"></div>
     </div>
     <div class="card">
+      <h3>Tones to work on</h3>
+      <p class="sub">Syllables you've mispronounced most. Tap one to hear it. The tutor and "Drill my weak words" use this list.</p>
+      <div class="tonechips" id="toneErrs"></div>
+    </div>
+    <div class="card">
       <h3 style="font-size:14px">Tone colours</h3>
       <div class="legend"><span class="t1">● 1st ā high-flat</span><span class="t2">● 2nd á rising</span><span class="t3">● 3rd ǎ dip</span><span class="t4">● 4th à falling</span><span class="t5">● neutral</span></div>
     </div>
   </section>
 
-  <!-- WORDS -->
-  <section class="view" id="view-words">
+  <!-- GRAMMAR -->
+  <section class="view" id="view-grammar"><div id="gMain"></div></section>
+
+  <!-- FLASHCARDS -->
+  <section class="view" id="view-cards">
     <div class="card">
-      <h3>Tones to work on</h3>
-      <p class="sub">Syllables you've mispronounced most. The tutor and drills use this list.</p>
-      <div class="tonechips" id="toneErrs"></div>
+      <div class="fstats" id="fStats"></div>
+      <div class="seg3" id="fMode"><button data-m="zh">汉字 → meaning</button><button data-m="en">English → 汉字</button><button data-m="au">🎧 Listen</button></div>
+    </div>
+    <div class="card fc" id="fcBox"></div>
+    <div class="card">
+      <h3>Add cards</h3>
+      <p class="sub">New words from your conversations are added automatically. Add your own here (Chinese, pinyin or English), or get a starter set for your level.</p>
+      <div class="inrow"><input id="addIn" placeholder="e.g. 咖啡, kāfēi or coffee" enterkeyhint="done" autocomplete="off"><button class="btn" id="addBtn">Add</button></div>
+      <button class="btn ghost" id="starterBtn" style="margin-top:10px">＋ 15 words for my HSK level</button>
     </div>
     <div class="card">
-      <h3>My words <span id="wCount" class="note"></span></h3>
-      <p class="sub">New words from your conversations. Tap 🔊 to hear one. The tutor will keep reusing them.</p>
+      <h3>All cards <span id="wCount" class="note"></span></h3>
       <div class="wlist" id="wlist"></div>
-    </div>
-    <div class="card">
-      <h3>What the tutor remembers</h3>
-      <p class="sub">A short summary is saved each time you tap "End &amp; save session" in Settings.</p>
-      <div id="memList" class="note"></div>
     </div>
   </section>
 
@@ -196,6 +253,12 @@ a{color:var(--seal)}
       <div class="field"><label>Model</label><input type="text" id="modelIn" list="models"><datalist id="models"><option value="gemini-3.8-flash"><option value="gemini-3.5-flash"><option value="gemini-3.5-flash-lite"></datalist>
       <p class="note" style="margin-top:6px">Must be a model that accepts audio. If you get a "model not found" error, paste a current model name from Google AI Studio.</p></div>
       <button class="btn" id="saveKey">Save</button> <button class="btn ghost" id="testKey">Test</button>
+    </div>
+    <div class="card">
+      <h3>Audio check</h3>
+      <p class="sub">If speaking or listening isn't working, test each part here.</p>
+      <div class="row"><button class="btn ghost" id="testMic">🎙️ Test mic (3 s)</button><button class="btn ghost" id="testVoice">🔊 Test voice</button></div>
+      <div class="note" id="audioDiag" style="margin-top:10px"></div>
     </div>
     <div class="card">
       <h3>Voice &amp; display</h3>
@@ -212,6 +275,8 @@ a{color:var(--seal)}
       <p class="sub">Ending a session saves a short summary (what you practised, what to review) so the tutor remembers you next time, then clears the chat.</p>
       <button class="btn red" id="endSess">End &amp; save session</button>
       <button class="btn ghost" id="clearChat">Clear chat only</button>
+      <div class="label">What the tutor remembers</div>
+      <div id="memList" class="note" style="margin-top:6px"></div>
     </div>
     <div class="card">
       <h3>Put it on your phone</h3>
@@ -223,12 +288,12 @@ a{color:var(--seal)}
 
 <nav>
   <button class="on" data-v="talk"><span class="ic">聊</span>Talk</button>
-  <button data-v="drill"><span class="ic">练</span>Tone drill</button>
-  <button data-v="words"><span class="ic">词</span>Words</button>
+  <button data-v="drill"><span class="ic">练</span>Tones</button>
+  <button data-v="grammar"><span class="ic">语</span>Grammar</button>
+  <button data-v="cards"><span class="ic">卡</span>Cards</button>
   <button data-v="settings"><span class="ic">设</span>Settings</button>
 </nav>
 <div id="toast"></div>
-<audio id="player" playsinline></audio>
 
 <script>
 "use strict";
@@ -245,7 +310,7 @@ const S={
   rate:store.get('rate',0.85), auto:store.get('auto',true),
   cloud:store.get('cloud',false), voice:store.get('voice','cmn-CN-Wavenet-A'),
   vocab:store.get('vocab',{}), toneErr:store.get('toneErr',{}),
-  memory:store.get('memory',[]), history:store.get('history',[]), msgs:store.get('msgs',[])
+  memory:store.get('memory',[]),lessons:store.get('lessons',{}),gdone:store.get('gdone',{}),focus:store.get('focus',''),fmode:store.get('fmode','zh'), history:store.get('history',[]), msgs:store.get('msgs',[])
 };
 const save=(...ks)=>ks.forEach(k=>store.set(k,S[k]));
 const $=s=>document.querySelector(s);
@@ -304,8 +369,9 @@ async function gemini({system,contents,json=true,temp=0.7}){
 function profile(){
   const words=Object.entries(S.vocab).sort((a,b)=>b[1].added-a[1].added).slice(0,40).map(([h,v])=>`${h}(${v.pinyin})`).join(', ')||'none yet';
   const tones=topToneErr(8).map(([s,n])=>`${s}×${n}`).join(', ')||'none yet';
+  const gram=Object.keys(S.gdone).map(id=>gTitle(id)).filter(Boolean).slice(-10).join('; ')||'none yet';
   const mem=S.memory.slice(-5).map(m=>'- '+m.text).join('\n')||'- (first session)';
-  return `LEARNER PROFILE (personalise with this; recycle their words naturally):\n- Words they're learning: ${words}\n- Syllables they often get wrong (expected form × times): ${tones}\n- Notes from past sessions:\n${mem}`;
+  return `LEARNER PROFILE (personalise with this; recycle their words naturally):\n- Words they're learning: ${words}\n- Syllables they often get wrong (expected form × times): ${tones}\n- Grammar lessons completed: ${gram}\n- Notes from past sessions:\n${mem}`;
 }
 const TONE_RULES=`TONE JUDGING: Listen to the learner's ACTUAL audio. Transcribe exactly what you heard, not what they meant. For every syllable compare the tone they produced to the expected SURFACE tone, applying tone sandhi (3rd+3rd → 2nd+3rd e.g. nǐ hǎo → ní hǎo; 不 → bú before a 4th tone; 一 → yí before 4th, yì before 1st/2nd/3rd; neutral tones like 的/了/吗/子). Be strict but fair: native-like contours = ok; flat 2nd tones, 4th tones that don't fall, or 3rd tones that rise instead of dipping low = not ok. If audio is unclear, say so in tips rather than guessing.`;
 
@@ -314,7 +380,7 @@ function talkSystem(){
   return `You are 小林 (Xiǎo Lín), a warm, encouraging native Mandarin tutor having a SPOKEN conversation with an English-speaking learner.
 LEVEL: ${LEVELS[S.level]} Keep your Chinese within this level. Use at most ONE word above level per reply, and list it in new_vocab.
 SCENARIO: role-play ${sc[2]}. Stay in role, keep it moving, and usually end with a short question so the learner has to answer.
-STYLE: 1–2 short spoken-style sentences, Simplified characters. Never lecture inside reply_hanzi; feedback goes in the feedback fields.
+${S.focus?`GRAMMAR FOCUS: the learner is practising "${S.focus}". Steer the conversation so they need to use it, use it yourself, and in 'grammar' comment on whether they used it correctly.\n`:''}STYLE: 1–2 short spoken-style sentences, Simplified characters. Never lecture inside reply_hanzi; feedback goes in the feedback fields.
 If the learner uses English or gets stuck, put the Chinese they should have said in better_hanzi, and gently continue.
 ${TONE_RULES}
 ${profile()}
@@ -330,51 +396,86 @@ Reply with ONLY this JSON:
 For typed (non-audio) messages: syllables [], tone_score null, tips []. new_vocab: 0–3 useful words from your reply or the correction that the learner probably doesn't know yet.`;
 }
 
-/* ---------- audio: record → 16 kHz WAV + pitch ---------- */
+/* ---------- audio: one shared AudioContext; raw mic capture (no MediaRecorder) ---------- */
 const AC=window.AudioContext||window.webkitAudioContext;
-class Recorder{
-  constructor(btn,onDone){this.btn=btn;this.onDone=onDone;this.state='idle';btn.addEventListener('click',()=>this.toggle())}
-  async toggle(){
-    unlockAudio();
-    if(this.state==='busy') return;
-    if(this.state==='rec') return this.stop();
-    try{
-      if(!navigator.mediaDevices?.getUserMedia) throw new Error('This browser can\'t access the microphone. Open the page in Safari (iPhone) or Chrome (Android), over https.');
-      this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-      const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
-      this.mr=new MediaRecorder(this.stream,mime?{mimeType:mime}:undefined);
-      this.chunks=[];this.mr.ondataavailable=e=>{if(e.data.size)this.chunks.push(e.data)};
-      this.mr.start();this.t0=Date.now();this.set('rec');
-      speechSynthesis?.cancel();$('#player').pause();
-      this.tick=setInterval(()=>{const s=Math.floor((Date.now()-this.t0)/1000);this.btn.querySelector('.tm').textContent=`0:${String(s).padStart(2,'0')} · tap to stop`;if(s>=30)this.stop()},250);
-    }catch(e){this.cleanup();toast(e.name==='NotAllowedError'?'Microphone blocked — allow mic access for this page in your browser settings.':e.message,4500)}
+let actx=null,curSrc=null;
+function getCtx(){ // call synchronously inside a tap so iOS lets it start
+  if(!actx||actx.state==='closed')actx=new AC();
+  if(actx.state!=='running')actx.resume().catch(()=>{});
+  return actx;
+}
+// iOS 16.4+: switch between speaker playback and recording modes (prevents quiet earpiece playback after using the mic)
+function setSession(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+class Mic{
+  async start(){
+    const ctx=getCtx();
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error('This browser can\'t use the microphone here. Open the https link in Safari (iPhone) or Chrome (Android).');
+    stopSpeaking();setSession('play-and-record');
+    // processing off: echo-cancel / noise-suppression distort pitch and make iPhone playback quiet
+    this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true,channelCount:1}});
+    if(ctx.state!=='running')await ctx.resume();
+    this.sr=ctx.sampleRate;this.chunks=[];this.level=0;this.peak=0;
+    this.src=ctx.createMediaStreamSource(this.stream);
+    this.proc=ctx.createScriptProcessor(4096,1,1);
+    this.mute=ctx.createGain();this.mute.gain.value=0;
+    this.proc.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);this.chunks.push(new Float32Array(d));
+      let m=0;for(let i=0;i<d.length;i+=4){const a=Math.abs(d[i]);if(a>m)m=a}this.level=m;if(m>this.peak)this.peak=m};
+    this.src.connect(this.proc);this.proc.connect(this.mute);this.mute.connect(ctx.destination);
+    this.t0=Date.now();
   }
   stop(){
-    if(this.state!=='rec')return;
-    this.set('busy');
-    this.mr.onstop=async()=>{
-      const blob=new Blob(this.chunks,{type:this.mr.mimeType||'audio/webm'});
-      const dur=(Date.now()-this.t0)/1000;this.cleanup();
-      if(dur<0.6){this.set('idle');toast('Too short — tap, speak, then tap again.');return}
-      try{const a=await processAudio(blob);await this.onDone(a)}catch(e){toast(e.message,4500)}
-      this.set('idle');
-    };
-    this.mr.stop();
+    try{this.src.disconnect();this.proc.disconnect();this.mute.disconnect()}catch(e){}
+    if(this.proc)this.proc.onaudioprocess=null;
+    this.stream?.getTracks().forEach(t=>t.stop());setSession('playback');
+    const n=this.chunks.reduce((a,c)=>a+c.length,0),x=new Float32Array(n);let o=0;for(const c of this.chunks){x.set(c,o);o+=c.length}
+    return {pcm:x,sr:this.sr,peak:this.peak};
   }
-  cleanup(){clearInterval(this.tick);this.stream?.getTracks().forEach(t=>t.stop());this.btn.querySelector('.tm').textContent=''}
-  set(s){this.state=s;this.btn.classList.toggle('rec',s==='rec');this.btn.classList.toggle('busy',s==='busy')}
 }
-async function processAudio(blob){
-  const ab=await blob.arrayBuffer();
-  const ac=new AC();
-  const buf=await new Promise((res,rej)=>{const p=ac.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)});
-  try{ac.close()}catch(e){}
-  const sr=16000,len=Math.max(1,Math.ceil(buf.duration*sr));
-  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  const off=new OAC(1,len,sr);const src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);
-  const out=await new Promise(res=>{off.oncomplete=e=>res(e.renderedBuffer);const p=off.startRendering();if(p&&p.then)p.then(res)});
-  const pcm=out.getChannelData(0);
-  return {b64:wavB64(pcm,sr),pitch:pitchTrack(pcm,sr)};
+function resample(x,from,to){ // box-filter downsample (also anti-aliases)
+  if(from===to)return x;const r=from/to,n=Math.floor(x.length/r),y=new Float32Array(n);
+  for(let i=0;i<n;i++){const a=Math.floor(i*r),b=Math.min(x.length,Math.max(a+1,Math.floor((i+1)*r)));let s=0;for(let j=a;j<b;j++)s+=x[j];y[i]=s/(b-a)}
+  return y;
+}
+function trimNorm(x,sr){ // cut silence at the ends (keep 0.2 s padding) and normalise volume
+  let pk=0;for(let i=0;i<x.length;i++){const a=Math.abs(x[i]);if(a>pk)pk=a}
+  if(pk<0.003)return null;
+  const thr=pk*0.06,W=Math.floor(sr*0.02);let a=0,b=x.length;
+  const loud=i=>{let m=0;for(let j=i;j<Math.min(x.length,i+W);j++)m=Math.max(m,Math.abs(x[j]));return m>thr};
+  while(a<x.length&&!loud(a))a+=W;while(b>a&&!loud(Math.max(0,b-W)))b-=W;
+  const pad=Math.floor(sr*0.2);a=Math.max(0,a-pad);b=Math.min(x.length,b+pad);
+  const y=x.slice(a,b),g=Math.min(8,0.9/pk);for(let i=0;i<y.length;i++)y[i]*=g;return y;
+}
+function processPCM(raw){
+  let x=resample(raw.pcm,raw.sr,16000);
+  if(raw.peak<0.003)throw new Error('I didn\'t hear anything. Check the mic isn\'t blocked or muted (Settings → Audio check).');
+  x=trimNorm(x,16000);
+  if(!x||x.length<16000*0.35)throw new Error('Too short or too quiet — hold the phone closer and try again.');
+  return {b64:wavB64(x,16000),pitch:pitchTrack(x,16000)};
+}
+class Recorder{
+  constructor(btn,onDone){this.btn=btn;this.onDone=onDone;this.state='idle';this.mic=new Mic();btn.addEventListener('click',()=>this.toggle())}
+  async toggle(){
+    getCtx();unlockAudio();
+    if(this.state==='busy'||this.state==='starting')return;
+    if(this.state==='rec')return this.stop();
+    this.set('starting');
+    try{
+      await this.mic.start();this.set('rec');
+      this.tick=setInterval(()=>{const s=Math.floor((Date.now()-this.mic.t0)/1000);
+        this.btn.style.setProperty('--lvl',Math.min(1,this.mic.level*3).toFixed(2));
+        this.btn.querySelector('.tm').textContent=`● 0:${String(s).padStart(2,'0')} · tap to send`;if(s>=30)this.stop()},80);
+    }catch(e){this.cleanup();this.set('idle');try{this.mic.stop()}catch(_){}
+      toast(e.name==='NotAllowedError'?'Microphone blocked. iPhone: Settings → Safari → Microphone → Allow. Android: tap the lock icon by the address → Permissions.':e.message,6000)}
+  }
+  async stop(){
+    if(this.state!=='rec')return;
+    this.set('busy');const raw=this.mic.stop();this.cleanup();
+    if((Date.now()-this.mic.t0)<500){this.set('idle');toast('Too short — tap, speak, then tap again.');return}
+    try{const a=processPCM(raw);await this.onDone(a)}catch(e){toast(e.message,4500)}
+    this.set('idle');
+  }
+  cleanup(){clearInterval(this.tick);this.btn.style.setProperty('--lvl',0);this.btn.querySelector('.tm').textContent=''}
+  set(s){this.state=s;this.btn.classList.toggle('rec',s==='rec');this.btn.classList.toggle('busy',s==='busy'||s==='starting')}
 }
 function wavB64(x,sr){
   const n=x.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);
@@ -422,30 +523,49 @@ function pitchBlock(st){return `<canvas class="pitch" data-pitch='${JSON.stringi
 function paintPitches(root){root.querySelectorAll('canvas.pitch:not([data-done])').forEach(c=>{c.dataset.done=1;try{drawPitch(c,JSON.parse(c.dataset.pitch))}catch(e){}})}
 
 /* ---------- speech out ---------- */
-let zhVoice=null,unlocked=false;const ttsCache=new Map();
-function pickVoice(){const vs=speechSynthesis.getVoices();zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/Tingting|Xiaoxiao|Google|Lili|Yu-shu/i.test(v.name))||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang))}
+let zhVoice=null,unlocked=false,warnedVoice=false;const ttsCache=new Map();
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();
+  zhVoice=vs.find(v=>/zh[-_]CN/i.test(v.lang)&&/Tingting|Xiaoxiao|Google|Lili|Yu-shu|Meijia/i.test(v.name))||vs.find(v=>/zh[-_](CN|Hans)/i.test(v.lang))||vs.find(v=>/^(zh|cmn)/i.test(v.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function unlockAudio(){if(unlocked)return;unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
-  const p=$('#player');p.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';p.play().catch(()=>{})}
-document.addEventListener('pointerdown',unlockAudio,{once:true});
+function unlockAudio(){ // must run inside a tap: wakes up Web Audio + speech on iOS
+  const ctx=getCtx();
+  try{const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(e){}
+  if(unlocked)return;unlocked=true;
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-CN';speechSynthesis.speak(u)}catch(e){}
+}
+document.addEventListener('touchend',unlockAudio,{passive:true});
+document.addEventListener('click',unlockAudio);
+function stopSpeaking(){try{speechSynthesis.cancel()}catch(e){}if(curSrc){try{curSrc.stop()}catch(e){}curSrc=null}}
+function decodeAB(ctx,ab){return new Promise((res,rej)=>{const p=ctx.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)})}
+async function playB64(b64){
+  const ctx=getCtx();if(ctx.state!=='running')await ctx.resume();
+  const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const buf=await decodeAB(ctx,u.buffer);const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.start(0);curSrc=s;
+}
+function playPCM(x,sr){const ctx=getCtx();const b=ctx.createBuffer(1,x.length,sr);b.getChannelData(0).set(x);const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0);curSrc=s}
 async function speak(text,rate){
   rate=rate||S.rate;if(!text)return;
+  stopSpeaking();setSession('playback');
   if(S.cloud&&S.key){
     try{
       const k=text+'|'+rate+'|'+S.voice;let b64=ttsCache.get(k);
       if(!b64){const r=await fetch('https://texttospeech.googleapis.com/v1/text:synthesize',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key.trim()},
         body:JSON.stringify({input:{text},voice:{languageCode:'cmn-CN',name:S.voice},audioConfig:{audioEncoding:'MP3',speakingRate:rate}})});
         const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||r.status);b64=d.audioContent;ttsCache.set(k,b64)}
-      const p=$('#player');p.src='data:audio/mp3;base64,'+b64;await p.play();return;
+      await playB64(b64);return;
     }catch(e){toast('Cloud voice unavailable — using phone voice. ('+String(e.message).slice(0,80)+')',4000)}
   }
-  if(!('speechSynthesis' in window))return toast('No speech voice available in this browser.');
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=rate;speechSynthesis.speak(u);
+  if(!('speechSynthesis' in window))return toast('No speech voice in this browser — turn on Google Cloud voice in Settings.');
+  if(!zhVoice)pickVoice();
+  if(!zhVoice&&!warnedVoice){warnedVoice=true;toast('No Chinese voice found on this phone. Turn on "Google Cloud voice" in Settings, or add a Chinese (Mandarin) voice in your phone\'s accessibility / text-to-speech settings.',7000)}
+  // tiny delay: iOS/Chrome sometimes drop an utterance queued right after cancel()
+  setTimeout(()=>{const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=rate;
+    try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)},80);
 }
 
 /* ---------- learning memory ---------- */
 function addVocab(list){(list||[]).forEach(w=>{if(!w||!w.hanzi)return;const o=S.vocab[w.hanzi];
-  S.vocab[w.hanzi]={pinyin:w.pinyin||o?.pinyin||'',english:w.english||o?.english||'',added:o?.added||Date.now(),seen:(o?.seen||0)+1}});save('vocab')}
+  S.vocab[w.hanzi]=Object.assign({},o||{},{pinyin:w.pinyin||o?.pinyin||'',english:w.english||o?.english||'',example:w.example||o?.example||'',example_en:w.example_en||o?.example_en||'',added:o?.added||Date.now(),seen:(o?.seen||0)+1})});save('vocab')}
 function logTones(syls){(syls||[]).forEach(s=>{if(s&&s.ok===false&&s.expected){const k=(s.hanzi||'')+' '+s.expected;S.toneErr[k]=(S.toneErr[k]||0)+1}});save('toneErr')}
 function topToneErr(n){return Object.entries(S.toneErr).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 
@@ -526,6 +646,12 @@ function sendText(){const t=$('#textIn').value.trim();if(!t)return;$('#textIn').
 $('#sendBtn').onclick=sendText;$('#textIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendText()});
 
 /* ---------- drill ---------- */
+async function gradeTones(hanzi,pinyin,a){
+  const r=await gemini({system:`You are a strict but kind Mandarin pronunciation coach. ${TONE_RULES}`,contents:[{role:'user',parts:[
+    {inlineData:{mimeType:'audio/wav',data:a.b64}},
+    {text:`The learner tried to say: ${hanzi} (${pinyin}). Grade their tones from the audio.\nReturn ONLY JSON: {"heard_hanzi":"","heard_pinyin":"as they pronounced it","syllables":[{"hanzi":"","expected":"surface tone after sandhi","heard":"what they produced","ok":true}],"tone_score":0-100,"tips":["max 3 short concrete English tips, e.g. 'Start 好 lower and let it dip'"],"better_hanzi":"","grammar":""}\nsyllables must cover EVERY character of the target in order (skip punctuation).`}]}],temp:0.3});
+  r.better_hanzi='';r.grammar='';logTones(r.syllables);return r;
+}
 let drill=null;
 async function newDrill(weak){
   const btns=[$('#newDrill'),$('#weakDrill')];btns.forEach(b=>b.disabled=true);
@@ -548,25 +674,224 @@ new Recorder($('#micDrill'),async a=>{
   if(!drill)return toast('Get a sentence first.');
   $('#dResult').innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
   try{
-    const r=await gemini({system:`You are a strict but kind Mandarin pronunciation coach. ${TONE_RULES}`,contents:[{role:'user',parts:[
-      {inlineData:{mimeType:'audio/wav',data:a.b64}},
-      {text:`The learner tried to say: ${drill.hanzi} (${drill.pinyin}). Grade their tones from the audio.\nReturn ONLY JSON: {"heard_hanzi":"","heard_pinyin":"as they pronounced it","syllables":[{"hanzi":"","expected":"surface tone after sandhi","heard":"what they produced","ok":true}],"tone_score":0-100,"tips":["max 3 short concrete English tips, e.g. 'Start 好 lower and let it dip'"],"better_hanzi":"","grammar":""}\nsyllables must cover EVERY character of the target sentence in order (skip punctuation).`}]}],temp:0.3});
-    r.better_hanzi='';logTones(r.syllables);
+    const r=await gradeTones(drill.hanzi,drill.pinyin,a);
     $('#dResult').innerHTML=`<div class="label">You said</div><div class="hz zh" style="font-size:20px">${esc(r.heard_hanzi||'—')}</div><div class="py">${colorPy(r.heard_pinyin||'')}</div>`+feedbackHTML(r,a.pitch)+`<div class="row"><button class="btn ghost" id="again">Try again</button><button class="btn" id="next">Next</button></div>`;
     paintPitches($('#dResult'));$('#again').onclick=()=>$('#micDrill').click();$('#next').onclick=()=>newDrill(false);
   }catch(e){$('#dResult').innerHTML=`<div class="note" style="color:var(--seal)">⚠️ ${esc(e.message)}</div>`}
 });
 
-/* ---------- words view ---------- */
-function renderWords(){
+/* ---------- tones to work on / memory ---------- */
+function renderToneErrs(){
   const te=topToneErr(16);
   $('#toneErrs').innerHTML=te.length?te.map(([k,n])=>{const [h,p]=k.split(' ');return `<span data-say="${esc(h)}"><span class="zh">${esc(h)}</span> <span class="t${toneOf(p||'')}">${esc(p||'')}</span><small>×${n}</small></span>`}).join(''):'<span class="note" style="border:none;background:none;padding:0">Nothing yet — speak a few times first.</span>';
-  const ws=Object.entries(S.vocab).sort((a,b)=>b[1].added-a[1].added);
-  $('#wCount').textContent=ws.length?`(${ws.length})`:'';
-  $('#wlist').innerHTML=ws.length?ws.map(([h,v])=>`<div class="w"><div class="hz">${esc(h)}</div><div class="meta"><div class="py">${colorPy(v.pinyin)}</div><div class="en">${esc(v.english)}</div></div><button class="mini" data-say="${esc(h)}">🔊</button><button class="x" data-del="${esc(h)}" aria-label="Remove">×</button></div>`).join(''):'<p class="note">No words yet. Have a conversation and new words will collect here.</p>';
+}
+function renderMem(){
   $('#memList').innerHTML=S.memory.length?S.memory.slice().reverse().map(m=>`<p style="margin:0 0 8px"><b>${new Date(m.at).toLocaleDateString()}</b> — ${esc(m.text)}</p>`).join(''):'Nothing saved yet.';
 }
-$('#wlist').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){delete S.vocab[d.dataset.del];save('vocab');renderWords()}});
+
+/* ---------- grammar ---------- */
+const lvName=lv=>lv==='7'?'7–9':lv;
+// Core grammar points by level (approximate HSK placement). Lessons are written by Gemini on first open, then saved.
+const GRAMMAR={
+ '1':['是 — A is B','吗 — yes/no questions','不 vs 没 — saying "not"','的 — possession ("my", "his")','什么 / 谁 / 哪儿 — question words','很 + adjective — describing things','有 — "have" and "there is"','在 + place — where something is','Number + measure word + noun (一个人)','Word order: time before the verb','想 / 要 — want to','呢 — "and you?" follow-up questions','了 — finished actions','太…了 — "too / so…"'],
+ '2':['正在…呢 — doing something right now','过 — have ever done (experience)','比 — comparisons','要…了 — about to happen','得 — describing how well (说得很好)','因为…所以 — because… so','虽然…但是 — although… but','还是 vs 或者 — "or" in questions vs statements','给 + person — doing something for someone','从…到 — from… to','已经…了 — already','就 vs 才 — sooner vs later than expected','一边…一边 — doing two things at once','都 / 也 — "all" and "also" placement'],
+ '3':['把 — doing something to an object','被 — passive voice','Result complements (做完, 听懂, 找到)','Direction complements (进来, 拿出去)','Potential complements (听得懂 / 听不懂)','越来越 — more and more','一…就 — as soon as','除了…以外 — besides / except','如果…就 — if… then','只要…就 — as long as','又…又 — both… and','先…然后 — first… then','是…的 — stressing when/where/how','连…都 / 也 — even'],
+ '4':['不但…而且 — not only… but also','即使…也 — even if','无论 / 不管…都 — no matter','既然…就 — since (given that)','只有…才 — only if','尽管 — even though','甚至 — even (going further)','对于 / 关于 — regarding / about','由于 — due to','难道 — rhetorical questions','到底 / 究竟 — "after all?", "exactly?"','恐怕 — I\'m afraid that','另外 — in addition','否则 — otherwise'],
+ '5':['以…为 — take… as','何况 — let alone','宁可…也不 — would rather… than','与其…不如 — rather than… better to','未必 — not necessarily','不得不 — have no choice but to','万一 — just in case','毕竟 — after all','偏偏 — contrary to expectation','简直 — simply (exaggeration)','至于 — as for','难免 — hard to avoid'],
+ '6':['固然 — admittedly','以免 — so as to avoid','鉴于 — in view of','何必 — why bother','况且 — moreover','以至于 — to the extent that','势必 — certainly will','不禁 — can\'t help but','未免 — rather too','以便 — so that','务必 — must be sure to','岂不是 — wouldn\'t that be…?'],
+ '7':['之所以…是因为 — the reason… is that','一旦…就 — once… then','倘若 — if (formal)','何尝 — hardly ever / not that…','不至于 — not so bad as to','姑且 — for the time being','莫非 — could it be that','就…而言 — as far as… is concerned','乃至 — and even','唯有…才 — only by… can']
+};
+const ROLES={S:'Subject',T:'Time',P:'Place',A:'Adverb',V:'Verb',O:'Object',C:'Complement',K:'Key word',M:'Particle',X:'Other'};
+const BACKBONE=[{t:'Subject',r:'S'},{t:'Time',r:'T'},{t:'Place',r:'P'},{t:'Verb',r:'V'},{t:'Object',r:'O'}];
+const BACKBONE_EX=[{t:'我',r:'S',y:'wǒ',g:'I'},{t:'明天',r:'T',y:'míngtiān',g:'tomorrow'},{t:'在家',r:'P',y:'zài jiā',g:'at home'},{t:'看',r:'V',y:'kàn',g:'read'},{t:'书',r:'O',y:'shū',g:'book(s)'}];
+function gTitle(id){const [lv,i]=id.split('-');return GRAMMAR[lv]?.[+i]||''}
+function roleCls(r){return 'r-'+(ROLES[r]?r:'X')}
+function formulaHTML(f){return `<div class="formula">${(f||[]).map(x=>`<span class="fm ${roleCls(x.r)}">${esc(x.t)}</span>`).join('<span class="plus">+</span>')}</div>`}
+function segHTML(segs){return `<div class="seg">${(segs||[]).map(x=>`<div class="sg ${roleCls(x.r)}"><span class="t">${esc(x.t)}</span>${x.y||x.py?`<span class="y">${colorPy(x.y||x.py)}</span>`:''}<span class="r">${ROLES[x.r]||'Other'}</span>${x.g||x.gloss?`<span class="g">${esc(x.g||x.gloss)}</span>`:''}</div>`).join('')}</div>`}
+function roleKey(){return `<div class="rolekey">${Object.entries(ROLES).map(([k,v])=>`<span class="${roleCls(k)}">■ ${v}</span>`).join('')}</div>`}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SEG_RULES=`ROLE CODES for sentence segments: S subject, T time word, P place phrase, A adverb/modal/negation, V verb (or adjective used as predicate), O object, C complement (result/degree/direction/potential), K the key grammar word(s) being taught, M particle or measure word, X anything else. Segments are words or short phrases; omit punctuation; joined together they must spell the sentence exactly (minus punctuation). Give each segment "py" (tone-marked pinyin) and "gloss" (1–3 English words).`;
+
+let gLevel=S.level,gView='list',gCur=null,bdLast=null;
+function renderGrammar(){gView==='list'?renderGrammarList():renderLesson()}
+function renderGrammarList(){
+  gView='list';const lv=gLevel,items=GRAMMAR[lv];
+  const done=items.filter((_,i)=>S.gdone[lv+'-'+i]).length;
+  $('#gMain').innerHTML=`
+  <div class="card"><h3>The sentence backbone</h3><p class="sub">Most Chinese sentences follow this order. Unlike English, <b>time and place come before the verb</b>.</p>${formulaHTML(BACKBONE)}${segHTML(BACKBONE_EX)}<div class="en">I'll read at home tomorrow.</div><div class="row"><button class="mini" data-say="我明天在家看书">🔊</button></div></div>
+  <div class="card"><h3>Break down any sentence</h3><p class="sub">Paste Chinese, or type English, to see how it's built.</p>
+    <div class="inrow"><input id="bdIn" placeholder="e.g. 我昨天在超市买了很多水果" enterkeyhint="go" autocomplete="off"><button class="btn" id="bdGo">Explain</button></div><div id="bdOut">${bdLast?bdHTML(bdLast):''}</div></div>
+  <div class="chips" style="padding:2px 0 12px">${Object.keys(GRAMMAR).map(l=>`<button class="chip ${l===lv?'on':''}" data-lv="${l}">HSK ${lvName(l)}</button>`).join('')}</div>
+  <div class="card"><h3>HSK ${lvName(lv)} grammar <span class="note">· ${done}/${items.length} done</span></h3><p class="sub">Each lesson: the pattern, colour-coded examples, common mistakes and a quick quiz.</p>
+    <div>${items.map((t,i)=>{const [a,b]=t.split(' — ');return `<button class="gl" data-i="${i}"><span class="zh gk">${esc(a)}</span><span class="gm">${esc(b||'')}</span><span>${S.gdone[lv+'-'+i]?'✅':'›'}</span></button>`}).join('')}</div></div>`;
+}
+function bdHTML(r){return `<div style="margin-top:12px">${segHTML(r.segments)}<div class="py">${colorPy(r.pinyin||'')}</div><div class="en">${esc(r.english||'')}</div><div class="row"><button class="mini" data-say="${esc(r.hanzi)}">🔊</button></div>${r.structure?`<div class="label">Structure</div><div style="font-weight:600;margin-top:2px">${esc(r.structure)}</div>`:''}${(r.notes||[]).length?`<ul class="tips">${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}</div>`}
+async function breakdown(){
+  const q=$('#bdIn').value.trim();if(!q)return;const out=$('#bdOut');out.innerHTML='<div class="typing" style="margin-top:12px"><span></span><span></span><span></span></div>';
+  try{
+    bdLast=await gemini({contents:[{role:'user',parts:[{text:`Explain the structure of this sentence for a Mandarin learner around ${LEVELS[S.level]}\nInput: "${q}"\nIf the input is English or pinyin, first turn it into natural Simplified Chinese.\n${SEG_RULES}\nReturn ONLY JSON: {"hanzi":"","pinyin":"","english":"","segments":[{"t":"","r":"S","py":"","gloss":""}],"structure":"the pattern as a formula, e.g. Subject + Time + 在 + Place + Verb + Object","notes":["2–4 short plain-English bullets on the grammar points in this sentence"]}`}]}],temp:0.2});
+    out.innerHTML=bdHTML(bdLast);
+  }catch(e){out.innerHTML=`<p class="note" style="color:var(--seal)">⚠️ ${esc(e.message)}</p>`}
+}
+async function openLesson(lv,i,regen){
+  gView='lesson';const id=lv+'-'+i;gCur={id,lv,i,L:null,right:0,answered:{}};
+  document.querySelector('#view-grammar').scrollTo(0,0);
+  if(regen)delete S.lessons[id];
+  if(!S.lessons[id]){
+    $('#gMain').innerHTML=`<button class="mini" id="gBack">← All lessons</button><div class="card" style="margin-top:10px"><h3>${esc(GRAMMAR[lv][i])}</h3><p class="sub">Writing your lesson…</p><div class="typing"><span></span><span></span><span></span></div></div>`;
+    try{
+      const L=await gemini({system:'You are an expert, precise Mandarin grammar teacher for English speakers. Accuracy matters more than length.',contents:[{role:'user',parts:[{text:`Write a short grammar lesson on: "${GRAMMAR[lv][i]}" for a learner at ${LEVELS[lv]}
+Examples must use vocabulary at or below this level. Simplified characters.
+${SEG_RULES}
+Return ONLY JSON:
+{"title":"short title","summary":"one plain-English sentence: what this structure is for",
+"formula":[{"t":"Subject","r":"S"},{"t":"把","r":"K"},{"t":"Object","r":"O"},{"t":"Verb","r":"V"},{"t":"Other","r":"C"}],
+"explanation":["3–5 short plain-English bullets: how it works, word order, when to use it"],
+"examples":[{"segments":[{"t":"我","r":"S","py":"wǒ","gloss":"I"}],"pinyin":"full tone-marked pinyin","english":"","note":"optional very short note"}],
+"mistakes":[{"wrong":"typical learner error in Chinese","right":"corrected Chinese","why":"short English reason"}],
+"compare":"one short note contrasting it with a similar structure learners confuse, or ''",
+"quiz":[{"type":"order","english":"English meaning","tokens":["我","把","书","放在","桌子上"]},{"type":"choice","question":"English question (may include Chinese)","options":["","",""],"answer":0,"explain":"short reason"}]}
+Give 4 examples (simple → slightly harder), 2 mistakes, and 4 quiz items: 2 "order" (tokens listed in the CORRECT order, 4–7 tokens, no punctuation, all tokens distinct) and 2 "choice" (3 options, answer = index of the correct one).`}]}],temp:0.35});
+      if(gCur?.id!==id)return;S.lessons[id]=L;save('lessons');
+    }catch(e){if(gCur?.id===id)$('#gMain').innerHTML=`<button class="mini" id="gBack">← All lessons</button><div class="card" style="margin-top:10px"><p class="note" style="color:var(--seal)">⚠️ ${esc(e.message)}</p><button class="btn" id="gRetry">Try again</button></div>`;return}
+  }
+  gCur.L=S.lessons[id];renderLesson();
+}
+function quizHTML(q,i){
+  if(q.type==='order'&&Array.isArray(q.tokens))return `<div class="qz" data-q="${i}"><div class="qq"><b>${i+1}.</b> Put the words in order: <b>${esc(q.english)}</b></div><div class="ans"></div><div class="pool">${shuffle(q.tokens).map(t=>`<button class="tok">${esc(t)}</button>`).join('')}</div><div class="row"><button class="mini qcheck">Check</button><button class="mini qreset">Reset</button></div><div class="qres"></div></div>`;
+  return `<div class="qz" data-q="${i}"><div class="qq"><b>${i+1}.</b> ${esc(q.question)}</div><div class="opts">${(q.options||[]).map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="qres"></div></div>`;
+}
+function renderLesson(){
+  if(!gCur||!gCur.L)return renderGrammarList();
+  const {L,lv,i,id}=gCur;
+  $('#gMain').innerHTML=`<button class="mini" id="gBack">← All lessons</button>
+  <div class="card" style="margin-top:10px"><div class="note">HSK ${lvName(lv)} grammar ${S.gdone[id]?'· ✅ done':''}</div><h3 style="font-size:21px;margin:4px 0 6px" class="zh">${esc(L.title||GRAMMAR[lv][i])}</h3><p class="sub" style="margin:0">${esc(L.summary||'')}</p>${formulaHTML(L.formula)}</div>
+  <div class="card"><h3>How it works</h3><ul class="tips">${(L.explanation||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${L.compare?`<p class="note" style="margin-top:8px">↔ ${esc(L.compare)}</p>`:''}</div>
+  <div class="card"><h3>Examples</h3><p class="sub" style="margin-bottom:0">Each colour is a part of the sentence.</p>${roleKey()}${(L.examples||[]).map(e=>{const hz=(e.segments||[]).map(x=>x.t).join('');return `<div class="ex">${segHTML(e.segments)}<div class="py">${colorPy(e.pinyin||'')}</div><div class="en">${esc(e.english||'')}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:''}<div class="row"><button class="mini" data-say="${esc(hz)}">🔊</button><button class="mini" data-say="${esc(hz)}" data-rate="0.6">🐢</button></div></div>`}).join('')}</div>
+  <div class="card"><h3>Common mistakes</h3>${(L.mistakes||[]).map(m=>`<div class="mk"><div class="zh bad">✗ ${esc(m.wrong)}</div><div class="zh good">✓ ${esc(m.right)}</div><div class="note">${esc(m.why)}</div></div>`).join('')}</div>
+  <div class="card"><h3>Quick check</h3><p class="sub" style="margin:0">Tap words to build the sentence; tap again to remove.</p>${(L.quiz||[]).map(quizHTML).join('')}</div>
+  <div class="card"><h3>Use it out loud</h3><p class="sub">Your tutor will steer the conversation so you have to use this pattern, and tell you how you did.</p><button class="btn red" id="gPractice">Practise in conversation</button> <button class="btn ghost" id="gRegen">New version of lesson</button></div>`;
+}
+function quizAnswered(qi,ok){
+  if(gCur.answered[qi]!==undefined)return;gCur.answered[qi]=ok;if(ok)gCur.right++;
+  const n=(gCur.L.quiz||[]).length;
+  if(Object.keys(gCur.answered).length===n){
+    S.gdone[gCur.id]={score:gCur.right/n,at:Date.now()};save('gdone');
+    toast(`Lesson complete — ${gCur.right}/${n} first try ${gCur.right===n?'🎉':'✓'}`,3500);
+  }
+}
+$('#gMain').addEventListener('click',e=>{
+  const t=e.target;
+  const lvb=t.closest('[data-lv]');if(lvb){gLevel=lvb.dataset.lv;renderGrammarList();return}
+  const gl=t.closest('.gl');if(gl){openLesson(gLevel,+gl.dataset.i);return}
+  if(t.closest('#gBack')){gCur=null;renderGrammarList();document.querySelector('#view-grammar').scrollTo(0,0);return}
+  if(t.closest('#gRetry')){openLesson(gCur.lv,gCur.i);return}
+  if(t.closest('#gRegen')){openLesson(gCur.lv,gCur.i,true);return}
+  if(t.closest('#gPractice')){S.focus=(gCur.L.title||GRAMMAR[gCur.lv][gCur.i]);save('focus');go('talk');toast('Grammar focus set — start talking!');return}
+  if(t.closest('#bdGo')){breakdown();return}
+  const qz=t.closest('.qz');if(!qz)return;const qi=+qz.dataset.q,q=gCur.L.quiz[qi],res=qz.querySelector('.qres');
+  const tok=t.closest('.tok');
+  if(tok){(tok.parentElement.classList.contains('pool')?qz.querySelector('.ans'):qz.querySelector('.pool')).appendChild(tok);res.textContent='';res.className='qres';return}
+  if(t.closest('.qreset')){const pool=qz.querySelector('.pool');shuffle([...qz.querySelectorAll('.tok')]).forEach(x=>pool.appendChild(x));res.textContent='';res.className='qres';return}
+  if(t.closest('.qcheck')){
+    const got=[...qz.querySelectorAll('.ans .tok')].map(x=>x.textContent).join('');
+    if(qz.querySelector('.pool .tok')){res.textContent='Use all the words first.';res.className='qres';return}
+    const ok=got===q.tokens.join('');quizAnswered(qi,ok);
+    res.className='qres '+(ok?'ok':'no');res.innerHTML=ok?`✓ Correct! <button class="mini" data-say="${esc(got)}">🔊</button>`:`✗ Not quite. Answer: <span class="zh">${esc(q.tokens.join(' '))}</span>`;return}
+  const opt=t.closest('.opt');
+  if(opt){if(qz.dataset.done)return;qz.dataset.done=1;const j=+opt.dataset.j,ok=j===+q.answer;quizAnswered(qi,ok);
+    qz.querySelectorAll('.opt').forEach((o,k)=>{if(k===+q.answer)o.classList.add('right');else if(k===j)o.classList.add('wrong')});
+    res.className='qres '+(ok?'ok':'no');res.textContent=(ok?'✓ ':'✗ ')+(q.explain||'');}
+});
+$('#gMain').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='bdIn')breakdown()});
+function renderFocus(){
+  $('#focusBar').innerHTML=S.focus?`<div class="focusbar"><span>🎯 Grammar focus: <b class="zh">${esc(S.focus)}</b></span><button class="x" id="clearFocus" aria-label="Clear focus">×</button></div>`:'';
+  const c=$('#clearFocus');if(c)c.onclick=()=>{S.focus='';save('focus');renderFocus()};
+}
+
+/* ---------- flashcards (spaced repetition) ---------- */
+const DAY=864e5;
+function sched(v,g){ // g: 0 again · 1 hard · 2 good · 3 easy
+  v.ease=v.ease||2.5;v.reps=v.reps||0;v.ivl=v.ivl||0;
+  if(g===0){v.reps=0;v.lapses=(v.lapses||0)+1;v.ease=Math.max(1.3,v.ease-0.2);v.ivl=0;v.due=Date.now()+60e3;return}
+  if(g===1){v.ivl=Math.max(1,(v.ivl||1)*1.2);v.ease=Math.max(1.3,v.ease-0.15)}
+  else if(g===2){v.ivl=v.reps===0?1:v.reps===1?3:v.ivl*v.ease}
+  else{v.ivl=v.reps===0?3:Math.max(4,v.ivl*v.ease*1.3);v.ease+=0.15}
+  v.reps++;v.due=Date.now()+v.ivl*DAY;
+}
+const fmtDays=d=>d<1?'<1d':d<30?Math.round(d)+'d':d<365?Math.round(d/30)+'mo':(d/365).toFixed(1)+'y';
+function previewIvl(v,g){if(g===0)return '1m';const c={...v};sched(c,g);return fmtDays((c.due-Date.now())/DAY)}
+function cardStats(){let n=0,d=0;const now=Date.now();for(const v of Object.values(S.vocab)){if(!v.due)n++;else if(v.due<=now)d++}return{n,d,t:Object.keys(S.vocab).length}}
+let fq=null,fcur=null,fflip=false;
+function buildQueue(){
+  const now=Date.now(),E=Object.entries(S.vocab);
+  const due=E.filter(([,v])=>v.due&&v.due<=now).sort((a,b)=>a[1].due-b[1].due).map(e=>e[0]);
+  const nw=E.filter(([,v])=>!v.due).sort((a,b)=>a[1].added-b[1].added).slice(0,20).map(e=>e[0]);
+  fq=[...due,...nw];
+}
+function renderCards(){
+  if(!fq||(!fcur&&!fq.length))buildQueue();
+  if(!fcur&&fq.length){fcur=fq.shift();fflip=false}
+  const st=cardStats();
+  $('#fStats').innerHTML=`<div><b>${st.d}</b><small>due</small></div><div><b>${st.n}</b><small>new</small></div><div><b>${st.t}</b><small>total</small></div>`;
+  document.querySelectorAll('#fMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.fmode));
+  renderCard();renderCardList();
+}
+function renderCard(){
+  const box=$('#fcBox');
+  if(!fcur||!S.vocab[fcur]){fcur=null;
+    box.innerHTML=Object.keys(S.vocab).length?`<div class="big">🎉</div><div class="mid">All caught up</div><p class="sub">Come back later for due cards, or add more below.</p>`:`<div class="big">卡</div><div class="mid">No cards yet</div><p class="sub">Have a conversation, or add words below.</p>`;return}
+  const v=S.vocab[fcur],h=fcur;
+  if(!fflip){
+    const front=S.fmode==='en'?`<div class="mid">${esc(v.english||'?')}</div><div class="tapme">Say it in Chinese, then tap to check</div>`
+      :S.fmode==='au'?`<button class="mic" style="width:84px;height:84px;font-size:34px" data-say="${esc(h)}">🔊</button><div class="tapme">Listen — what does it mean? Tap the card to check</div>`
+      :`<div class="big">${esc(h)}</div><div class="tapme">What does it mean? Tap to reveal</div>`;
+    box.innerHTML=front+`<button class="btn" id="fcFlip" style="margin-top:14px">Show answer</button>`;
+    if(S.fmode==='au')setTimeout(()=>speak(h),150);
+    return;
+  }
+  box.innerHTML=`<div class="big">${esc(h)}</div><div class="py">${colorPy(v.pinyin||'')}</div><div class="mid" style="font-weight:400">${esc(v.english||'')}</div>
+   ${v.example?`<div class="exs">${esc(v.example)}</div><div class="note">${esc(v.example_en||'')}</div>`:''}
+   <div class="row" style="justify-content:center"><button class="mini" data-say="${esc(h)}">🔊</button><button class="mini" data-say="${esc(h)}" data-rate="0.55">🐢</button>${v.example?`<button class="mini" data-say="${esc(v.example)}">🔊 example</button>`:''}</div>
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="mic" id="fcMic" aria-label="Say it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="tm"></span></button></div>
+   <div class="note">Tap the mic and say it to check your tones</div><div id="fcRes" style="width:100%;text-align:left"></div>
+   <div class="grades">${['Again','Hard','Good','Easy'].map((l,g)=>`<button class="g${g}" data-g="${g}">${l}<small>${previewIvl(v,g)}</small></button>`).join('')}</div>`;
+  new Recorder($('#fcMic'),async a=>{const res=$('#fcRes');res.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+    try{const r=await gradeTones(h,v.pinyin,a);if(fcur===h)res.innerHTML=feedbackHTML(r,a.pitch),paintPitches(res)}catch(e){res.innerHTML=`<p class="note" style="color:var(--seal)">⚠️ ${esc(e.message)}</p>`}});
+}
+$('#fcBox').addEventListener('click',e=>{
+  if(e.target.closest('#fcFlip')||(!fflip&&fcur&&!e.target.closest('[data-say]'))){fflip=true;renderCard();return}
+  const g=e.target.closest('[data-g]');if(!g||!fcur)return;
+  const v=S.vocab[fcur],gr=+g.dataset.g;sched(v,gr);save('vocab');
+  if(gr===0)fq.splice(Math.min(3,fq.length),0,fcur);
+  fcur=fq.shift()||null;fflip=false;renderCards();
+});
+$('#fMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.fmode=b.dataset.m;save('fmode');fflip=false;renderCards()});
+function renderCardList(){
+  const ws=Object.entries(S.vocab).sort((a,b)=>b[1].added-a[1].added),now=Date.now();
+  $('#wCount').textContent=ws.length?`(${ws.length})`:'';
+  $('#wlist').innerHTML=ws.length?ws.map(([h,v])=>`<div class="w"><div class="hz">${esc(h)}</div><div class="meta"><div class="py">${colorPy(v.pinyin||'')}</div><div class="en">${esc(v.english||'')}</div></div><span class="due">${!v.due?'new':v.due<=now?'due':'in '+fmtDays((v.due-now)/DAY)}</span><button class="mini" data-say="${esc(h)}">🔊</button><button class="x" data-del="${esc(h)}" aria-label="Remove">×</button></div>`).join(''):'<p class="note">No cards yet.</p>';
+}
+$('#wlist').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){delete S.vocab[d.dataset.del];save('vocab');if(fcur===d.dataset.del)fcur=null;fq=fq&&fq.filter(x=>x!==d.dataset.del);renderCards()}});
+async function addWord(){
+  const q=$('#addIn').value.trim();if(!q)return;const b=$('#addBtn');b.disabled=true;b.textContent='…';
+  try{const r=await gemini({contents:[{role:'user',parts:[{text:`Make a Mandarin flashcard for: "${q}" (input may be Chinese, pinyin or English). Use the most common everyday word. Return ONLY JSON {"hanzi":"Simplified","pinyin":"tone-marked","english":"short meaning","example":"short natural example sentence around ${LEVELS[S.level]}","example_en":"translation"}`}]}],temp:0.2});
+    if(!r.hanzi)throw new Error('Could not make that card.');
+    const had=!!S.vocab[r.hanzi];addVocab([r]);$('#addIn').value='';if(!had){fq=fq||[];fq.push(r.hanzi)}
+    toast(had?`${r.hanzi} is already in your deck`:`Added ${r.hanzi} ${r.pinyin}`);renderCards();
+  }catch(e){toast('✗ '+e.message,4500)}
+  b.disabled=false;b.textContent='Add';
+}
+$('#addBtn').onclick=addWord;$('#addIn').addEventListener('keydown',e=>{if(e.key==='Enter')addWord()});
+$('#starterBtn').onclick=async()=>{
+  const b=$('#starterBtn');b.disabled=true;b.textContent='Choosing words…';
+  try{const have=Object.keys(S.vocab).slice(-300).join('、');
+    const r=await gemini({contents:[{role:'user',parts:[{text:`Pick 15 high-frequency, useful words for a learner at ${LEVELS[S.level]} that are NOT in this list: ${have||'(empty)'}.\nReturn ONLY JSON {"words":[{"hanzi":"","pinyin":"tone-marked","english":"short meaning","example":"short natural example sentence at this level","example_en":""}]}`}]}],temp:0.8});
+    const ws=(r.words||[]).filter(w=>w.hanzi&&!S.vocab[w.hanzi]);addVocab(ws);fq=fq||[];ws.forEach(w=>fq.push(w.hanzi));
+    toast(`Added ${ws.length} new cards`);renderCards();
+  }catch(e){toast('✗ '+e.message,4500)}
+  b.disabled=false;b.textContent='＋ 15 words for my HSK level';
+};
 
 /* ---------- settings ---------- */
 function loadSettings(){
@@ -598,9 +923,30 @@ $('#endSess').onclick=async()=>{
 $('#clearChat').onclick=()=>{S.history=[];S.msgs=[];save('history','msgs');renderChat();toast('Chat cleared')};
 $('#resetAll').onclick=()=>{if(!confirm('Erase your key, words, tone history and saved sessions on this device?'))return;Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>localStorage.removeItem(k));location.reload()};
 
+/* ---------- audio check ---------- */
+function diag(extra){
+  const v=('speechSynthesis' in window)?(pickVoice(),zhVoice?`${zhVoice.name} (${zhVoice.lang})`:'none found'):'not supported';
+  $('#audioDiag').innerHTML=(extra?extra+'<br>':'')+`Phone Chinese voice: <b>${esc(v)}</b> · Cloud voice: <b>${S.cloud?'on':'off'}</b><br>Mic support: <b>${navigator.mediaDevices?.getUserMedia?'yes':'no (needs https)'}</b> · Secure page: <b>${window.isSecureContext?'yes':'no'}</b>`;
+}
+$('#testMic').onclick=async()=>{
+  const b=$('#testMic');if(b.disabled)return;b.disabled=true;getCtx();unlockAudio();
+  const m=new Mic();
+  try{
+    await m.start();let s=3;b.textContent='Speak now… 3';
+    await new Promise(r=>{const t=setInterval(()=>{s--;b.textContent=s>0?`Speak now… ${s}`:'…';if(s<=0){clearInterval(t);r()}},1000)});
+    const raw=m.stop();const pk=raw.peak;
+    const verdict=pk<0.003?'❌ Silence — the mic is blocked or muted.':pk<0.05?'⚠️ Very quiet — hold the phone closer.':'✅ Mic works.';
+    diag(`${verdict} Level ${Math.min(100,Math.round(pk*100))}% · ${raw.sr} Hz. Playing it back…`);
+    if(pk>=0.003)playPCM(raw.pcm,raw.sr);
+  }catch(e){try{m.stop()}catch(_){}diag('❌ '+esc(e.name==='NotAllowedError'?'Microphone permission denied.':e.message))}
+  b.disabled=false;b.textContent='🎙️ Test mic (3 s)';
+};
+$('#testVoice').onclick=()=>{getCtx();unlockAudio();speak('你好！我是小林。我们一起练习中文吧。');diag('Playing a test sentence…')};
+
 /* ---------- nav, level, scenarios ---------- */
 function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='words')renderWords();if(v==='settings')loadSettings();if(v==='talk')renderChat()}
+  if(v==='drill')renderToneErrs();if(v==='grammar')renderGrammar();if(v==='cards')renderCards();if(v==='settings'){loadSettings();diag();renderMem()}if(v==='talk'){renderFocus();renderChat()}
+  document.querySelector('.view.on')?.scrollTo?.(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#levelSel').value=S.level;$('#levelSel').onchange=e=>{S.level=e.target.value;save('level');toast(`Level set to HSK ${S.level==='7'?'7–9':S.level}`);if(!S.msgs.length)renderChat()};
 $('#scenarios').innerHTML=SCEN.map(s=>`<button class="chip ${s[0]===S.scenario?'on':''}" data-s="${s[0]}">${s[1]}</button>`).join('');
@@ -608,7 +954,7 @@ $('#scenarios').addEventListener('click',e=>{const c=e.target.closest('.chip');i
   document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
   if(S.msgs.length){S.history.push({role:'user',text:`(Switch scenario: ${SCEN.find(s=>s[0]===S.scenario)[2]})`},{role:'model',text:'好的！'});save('history');toast('Scenario switched — just keep talking')}else renderChat()});
 
-applyToggles();renderChat();
+applyToggles();renderFocus();renderChat();
 if(!S.key)setTimeout(()=>toast('Welcome! Add your Gemini API key in Settings to begin.',4000),400);
 </script>
 </body>
